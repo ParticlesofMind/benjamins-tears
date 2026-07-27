@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/composites/ForestOfBeasts.tscn" id="1_forest"]
+[ext_resource type="PackedScene" path="res://scenes/atoms/characters/Player.tscn" id="2_player"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat"]
+sky_top_color = Color(0.08, 0.1, 0.11, 1)
+sky_horizon_color = Color(0.22, 0.24, 0.22, 1)
+ground_bottom_color = Color(0.05, 0.05, 0.04, 1)
+ground_horizon_color = Color(0.14, 0.14, 0.12, 1)
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("SkyMat")
+
+[sub_resource type="Environment" id="Env"]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 3
+ambient_light_energy = 0.25
+fog_enabled = true
+fog_light_color = Color(0.09, 0.11, 0.09, 1)
+fog_density = 0.025
+
+[node name="ForestOfBeasts" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.766, -0.643, 0, 0, 0, -1, 0.643, 0.766, 0, 0, 22, 0)
+light_color = Color(0.75, 0.72, 0.6, 1)
+light_energy = 0.55
+shadow_enabled = true
+
+[node name="Forest" parent="." instance=ExtResource("1_forest")]
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 20)

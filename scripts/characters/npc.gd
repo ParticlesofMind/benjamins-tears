@@ -4,18 +4,18 @@ extends CharacterBody3D
 
 enum State { IDLE, WALKING }
 
-# --- tunables ---
-@export var walk_speed: float = 1.4          # m/s
-@export var idle_time_min: float = 1.5
-@export var idle_time_max: float = 4.0
-@export var waypoint_reach_dist: float = 0.5
-
 # Sidewalk bounds (match RoadSurface dimensions)
 const SIDEWALK_X_OPTIONS: Array[float] = [-4.25, 4.25]
 const SIDEWALK_Z_MIN := -5.0
 const SIDEWALK_Z_MAX := -135.0
 
 const GRAVITY := 9.8
+
+# --- tunables ---
+@export var walk_speed: float = 1.4  # m/s
+@export var idle_time_min: float = 1.5
+@export var idle_time_max: float = 4.0
+@export var waypoint_reach_dist: float = 0.5
 
 var _state: State = State.IDLE
 var _target: Vector3 = Vector3.ZERO
@@ -98,7 +98,10 @@ func _set_loop(anim: String, looping: bool) -> void:
 
 
 func _play(anim: String) -> void:
-	if not is_instance_valid(_anim):        return
-	if not _anim.has_animation(anim):       return
-	if _anim.current_animation == anim:     return
+	if not is_instance_valid(_anim):
+		return
+	if not _anim.has_animation(anim):
+		return
+	if _anim.current_animation == anim:
+		return
 	_anim.play(anim)

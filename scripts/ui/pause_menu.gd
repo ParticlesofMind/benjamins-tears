@@ -21,9 +21,21 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
 		if _panel.visible:
 			_resume()
-		else:
+			get_viewport().set_input_as_handled()
+		elif not _journal_map_open():
 			_open()
-		get_viewport().set_input_as_handled()
+			get_viewport().set_input_as_handled()
+
+
+func is_open() -> bool:
+	return _panel.visible
+
+
+func _journal_map_open() -> bool:
+	var journal_map := get_node_or_null("../JournalMap")
+	if not is_instance_valid(journal_map) or not journal_map.has_method("is_open"):
+		return false
+	return journal_map.is_open()
 
 
 func _open() -> void:

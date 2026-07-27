@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://3humhmorcc7" path="res://story/story_act.gd" id="1_act"]
 [ext_resource type="Script" uid="uid://cv5jliu5vfrav" path="res://story/story_beat.gd" id="2_beat"]
 
+[sub_resource type="Resource" id="beat_emerge_from_crater"]
+script = ExtResource("2_beat")
+id = &"emerge_from_crater"
+title = "Homecoming"
+zone = "Crater"
+description = "Benjamin slowly emerges from the crater. First the sounds, then him. He brushes the dust from his suit as if the fall were a mere inconvenience."
+completed = false
+
 [resource]
 script = ExtResource("1_act")
 title = "II — Homecoming"
+beats = [SubResource("beat_emerge_from_crater")]

@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/atoms/nature/DeadTree.tscn" id="1_tree"]
+[ext_resource type="PackedScene" path="res://scenes/atoms/nature/MossyBoulder.tscn" id="2_boulder"]
+[ext_resource type="PackedScene" path="res://scenes/atoms/nature/Thornbush.tscn" id="3_thornbush"]
+[ext_resource type="PackedScene" path="res://scenes/atoms/creatures/BeastWolf.tscn" id="4_wolf"]
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(50, 0.2, 50)
+
+[sub_resource type="PlaneMesh" id="GroundMesh"]
+size = Vector2(50, 50)
+subdivide_width = 1
+subdivide_depth = 1
+
+[sub_resource type="StandardMaterial3D" id="GroundMat"]
+albedo_color = Color(0.1, 0.13, 0.08, 1)
+roughness = 0.95
+
+[node name="ForestOfBeasts" type="Node3D"]
+
+[node name="ForestGround" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+
+[node name="GroundCollision" type="CollisionShape3D" parent="ForestGround"]
+shape = SubResource("GroundShape")
+
+[node name="GroundMesh" type="MeshInstance3D" parent="ForestGround"]
+mesh = SubResource("GroundMesh")
+surface_material_override/0 = SubResource("GroundMat")
+
+[node name="Trees" type="Node3D" parent="."]
+
+[node name="Tree_1" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -6)
+
+[node name="Tree_2" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 10, 0, -10)
+
+[node name="Tree_3" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -14, 0, -14)
+
+[node name="Tree_4" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 6, 0, -18)
+
+[node name="Tree_5" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, -4, 0, -22)
+
+[node name="Tree_6" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(-0.866, 0, 0.5, 0, 1, 0, -0.5, 0, -0.866, 16, 0, -4)
+
+[node name="Tree_7" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 4)
+
+[node name="Tree_8" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 2, 0, 10)
+
+[node name="Tree_9" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -10, 0, 14)
+
+[node name="Tree_10" parent="Trees" instance=ExtResource("1_tree")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14, 0, 16)
+
+[node name="Boulders" type="Node3D" parent="."]
+
+[node name="Boulder_1" parent="Boulders" instance=ExtResource("2_boulder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -4)
+
+[node name="Boulder_2" parent="Boulders" instance=ExtResource("2_boulder")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6, 0, -16)
+
+[node name="Boulder_3" parent="Boulders" instance=ExtResource("2_boulder")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, 12, 0, 6)
+
+[node name="Boulder_4" parent="Boulders" instance=ExtResource("2_boulder")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, -14, 0, -2)
+
+[node name="Thornbushes" type="Node3D" parent="."]
+
+[node name="Thornbush_1" parent="Thornbushes" instance=ExtResource("3_thornbush")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, -8)
+
+[node name="Thornbush_2" parent="Thornbushes" instance=ExtResource("3_thornbush")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 8, 0, -2)
+
+[node name="Thornbush_3" parent="Thornbushes" instance=ExtResource("3_thornbush")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -8, 0, 8)
+
+[node name="Thornbush_4" parent="Thornbushes" instance=ExtResource("3_thornbush")]
+transform = Transform3D(0.5, 0, 0.866, 0, 1, 0, -0.866, 0, 0.5, 0, 0, 18)
+
+[node name="Thornbush_5" parent="Thornbushes" instance=ExtResource("3_thornbush")]
+transform = Transform3D(-0.5, 0, 0.866, 0, 1, 0, -0.866, 0, -0.5, 18, 0, -14)
+
+[node name="Beasts" type="Node3D" parent="."]
+
+[node name="Wolf_1" parent="Beasts" instance=ExtResource("4_wolf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -12)
+
+[node name="Wolf_2" parent="Beasts" instance=ExtResource("4_wolf")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -10, 0, -20)

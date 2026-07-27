@@ -3,6 +3,15 @@
 [ext_resource type="Script" uid="uid://3humhmorcc7" path="res://story/story_act.gd" id="1_act"]
 [ext_resource type="Script" uid="uid://cv5jliu5vfrav" path="res://story/story_beat.gd" id="2_beat"]
 
+[sub_resource type="Resource" id="beat_the_fall"]
+script = ExtResource("2_beat")
+id = &"the_fall"
+title = "The Fall"
+zone = ""
+description = "Benjamin falls from a high-rise. Outlines of angels flicker through the clouds as he passes. He plunges straight into the earth. Black screen."
+completed = false
+
 [resource]
 script = ExtResource("1_act")
 title = "I — The Fall"
+beats = [SubResource("beat_the_fall")]

@@ -2,29 +2,31 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4mk35g5twlrr"
-path="res://.godot/imported/benjamin_male_animated_Image_1.png-7cf9d17284610e51b86b1448b684c14a.ctex"
+uid="uid://l2ynoburpxce"
+path.s3tc="res://.godot/imported/benjamin_male_animated_Image_1.png-7cf9d17284610e51b86b1448b684c14a.s3tc.ctex"
+path.etc2="res://.godot/imported/benjamin_male_animated_Image_1.png-7cf9d17284610e51b86b1448b684c14a.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
-"md5": "3e764d0d0069ab30d12113ed45daa622"
+"md5": "38d84e73e4ff49a9e5f9a07ac72e9d32"
 }
 
 [deps]
 
 source_file="res://assets/models/characters/benjamin/runtime/benjamin_male_animated_Image_1.png"
-dest_files=["res://.godot/imported/benjamin_male_animated_Image_1.png-7cf9d17284610e51b86b1448b684c14a.ctex"]
+dest_files=["res://.godot/imported/benjamin_male_animated_Image_1.png-7cf9d17284610e51b86b1448b684c14a.s3tc.ctex", "res://.godot/imported/benjamin_male_animated_Image_1.png-7cf9d17284610e51b86b1448b684c14a.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

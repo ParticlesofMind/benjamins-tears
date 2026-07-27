@@ -27,6 +27,9 @@ func _ready() -> void:
 		_player.global_position = crater_spawn
 		_player.velocity = Vector3.ZERO
 
+	StoryManager.complete_beat(&"the_fall")
+	StoryManager.complete_beat(&"emerge_from_crater")
+
 	for safe_area in get_tree().get_nodes_in_group("safe_area"):
 		if safe_area.has_signal("player_entered"):
 			safe_area.player_entered.connect(_on_safe_area_entered)

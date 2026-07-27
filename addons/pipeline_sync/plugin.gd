@@ -3,11 +3,11 @@ extends EditorPlugin
 
 ## PipelineSync — auto-reimports assets when the Blender build pipeline finishes.
 ##
-## The Blender addon (blender_godot_exporter.py) and the terminal watcher
-## (tools/watch_and_build.py) both write a file called `pipeline_sync_trigger`
-## to the project root when a build completes.  This plugin detects that file,
-## deletes it, and calls EditorInterface.get_resource_filesystem().scan() so
-## Godot picks up the new GLB immediately — no manual focus switching needed.
+## The Blender addon (blender_godot_exporter.py, via _write_trigger_file) writes
+## a file called `pipeline_sync_trigger` to the project root when a build
+## completes. This plugin detects that file, deletes it, and calls
+## EditorInterface.get_resource_filesystem().scan() so Godot picks up the new
+## GLB immediately — no manual focus switching needed.
 
 const TRIGGER_FILE := "res://pipeline_sync_trigger"
 

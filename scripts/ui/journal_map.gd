@@ -4,7 +4,7 @@ extends CanvasLayer
 # Format: [label, tldraw_x, tldraw_y]
 const ZONE_DATA := [
 	["Forest of Beasts", 689, -1098],
-	["Abandoned Settlement", 1865, -1000],
+	["Culture of Ice", 1750, -981],
 	["The Watchtower I", 2656, -958],
 	["Maze I", 4232, -844],
 	["Old Guard Posts", 1230, -778],
@@ -18,7 +18,7 @@ const ZONE_DATA := [
 	["The Wall", 2787, -418],
 	["Maze III", 4198, -366],
 	["Drylands (North)", 270, -360],
-	["The Coast", 1131, -273],
+	["Beach", 1158, -285],
 	["Wetlands", 726, -255],
 	["Culture of Fire", 1836, -182],
 	["Ruins", 248, -147],
@@ -42,13 +42,13 @@ const CONNECTIONS := [
 	[7, 11],  # Town — Drylands, Wetlands, Church
 	[10, 14],
 	[10, 18],  # Drylands — Drylands North, Ruins
-	[11, 1],  # Church — Abandoned Settlement
+	[11, 1],  # Church — Culture of Ice
 	[1, 5],
-	[1, 2],  # Abandoned Settlement — The Crossing, Watchtower I
+	[1, 2],  # Culture of Ice — The Crossing, Watchtower I
 	[5, 12],
 	[5, 8],  # The Crossing — The Wall, The Arena
 	[12, 9],  # The Wall — The Heavens (via maze)
-	[15, 24],  # The Coast — The Lighthouse
+	[15, 24],  # Beach — The Lighthouse
 	[17, 5],  # Culture of Fire — The Crossing
 	[18, 23],
 	[23, 25],  # Ruins — Graveyard — Crater
@@ -64,6 +64,30 @@ const SRC_Y_MAX := 157.0
 
 # Display area within 1920x1080
 const MAP_RECT := Rect2(120, 90, 1680, 560)
+
+## Maps a zone label to the ZoneIcon shape that best represents it.
+const _ZONE_ICON_KINDS := {
+	"Town": "house",
+	"Church": "church",
+	"Forest of Beasts": "forest",
+	"The Watchtower I": "tower",
+	"The Watchtower II": "tower",
+	"The Wall": "wall",
+	"Crater": "crater",
+	"The Arena": "arena",
+	"The Lighthouse": "lighthouse",
+	"Beach": "wave",
+	"Culture of Fire": "fire",
+	"Culture of Ice": "ice",
+	"Ruins": "ruins",
+	"Ruins (South)": "ruins",
+	"Graveyard of Angels": "grave",
+	"Maze I": "maze",
+	"Maze II": "maze",
+	"Maze III": "maze",
+	"Maze IV": "maze",
+	"The Heavens": "heavens",
+}
 
 var _zone_nodes: Array = []
 var _zone_dots: Dictionary = {}
@@ -81,12 +105,23 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_M:
+		if event.keycode == KEY_M and not _pause_menu_open():
 			_toggle()
 			get_viewport().set_input_as_handled()
 		elif event.keycode == KEY_ESCAPE and _visible:
 			_close()
 			get_viewport().set_input_as_handled()
+
+
+func _pause_menu_open() -> bool:
+	var pause_menu := get_node_or_null("../PauseMenu")
+	if not is_instance_valid(pause_menu) or not pause_menu.has_method("is_open"):
+		return false
+	return pause_menu.is_open()
+
+
+func is_open() -> bool:
+	return _visible
 
 
 func _toggle() -> void:
@@ -106,9 +141,9 @@ func _open() -> void:
 
 func refresh_zone_colors() -> void:
 	for zone_label in _zone_dots:
-		var dot: ColorRect = _zone_dots[zone_label]
-		if is_instance_valid(dot):
-			dot.color = _zone_color(zone_label)
+		var icon: ZoneIcon = _zone_dots[zone_label]
+		if is_instance_valid(icon):
+			icon.modulate = _zone_color(zone_label)
 
 
 func _close() -> void:
@@ -155,13 +190,13 @@ func _build_zones() -> void:
 		btn.tooltip_text = label
 		map_area.add_child(btn)
 
-		# Dot — colour reflects story beat status for this zone
-		var dot := ColorRect.new()
-		dot.size = Vector2(8, 8)
-		dot.position = Vector2(3, 3)
-		dot.color = _zone_color(label)
-		btn.add_child(dot)
-		_zone_dots[label] = dot
+		# Icon — shape reflects the zone's content, colour reflects story beat status
+		var icon := ZoneIcon.new()
+		icon.kind = _zone_icon_kind(label)
+		icon.position = Vector2(7, 10)
+		icon.modulate = _zone_color(label)
+		btn.add_child(icon)
+		_zone_dots[label] = icon
 
 		# Label
 		var lbl := Label.new()
@@ -195,3 +230,7 @@ func _zone_color(zone_label: String) -> Color:
 
 func _on_story_beat_completed(_beat: StoryBeat) -> void:
 	refresh_zone_colors()
+
+
+func _zone_icon_kind(zone_label: String) -> String:
+	return _ZONE_ICON_KINDS.get(zone_label, "marker")

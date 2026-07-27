@@ -1,0 +1,214 @@
+:root {
+  --bg: #14161a;
+  --bg-glow: #1d2126;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.13);
+  --text: #d6dbe0;
+  --text-dim: #8a939c;
+  --accent: #93aebd;
+  --accent-glow: rgba(147, 174, 189, 0.35);
+  --danger: #b98d8d;
+  --danger-glow: rgba(185, 141, 141, 0.3);
+  --panel-shadow: 0 12px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", sans-serif;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+#app {
+  position: relative;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* The canvas is a full-bleed background layer. Every other panel floats on
+   top of it as a translucent glass overlay, so backdrop-filter has real,
+   colorful map content underneath it to blur — that's the whole point. */
+#map-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: radial-gradient(circle at 25% 15%, var(--bg-glow), var(--bg) 65%);
+  cursor: crosshair;
+}
+
+#palette {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  bottom: 16px;
+  width: 264px;
+  z-index: 10;
+  background: var(--glass);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 18px;
+  box-shadow: var(--panel-shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.palette-header {
+  padding: 14px 14px 12px 14px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.palette-header h1 {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin: 0 0 10px 0;
+  color: var(--accent);
+}
+
+.palette-header input {
+  width: 100%;
+  padding: 7px 10px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  border-radius: 9px;
+}
+
+.palette-header input:focus {
+  outline: none;
+  border-color: var(--accent-glow);
+}
+
+#palette-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 6px 0 10px 0;
+}
+
+.category-header {
+  padding: 10px 14px 5px 14px;
+  font-weight: 600;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.palette-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 14px;
+  margin: 0 6px;
+  cursor: pointer;
+  border-left: 2px solid transparent;
+  border-radius: 9px;
+}
+
+.palette-item:hover {
+  background: var(--glass-strong);
+}
+
+.palette-item.active {
+  background: var(--glass-strong);
+  border-left-color: var(--accent);
+}
+
+.swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(0, 0, 0, 0.3);
+  opacity: 0.85;
+}
+
+#toolbar {
+  position: fixed;
+  top: 16px;
+  left: 296px;
+  right: 16px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  background: var(--glass);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--panel-shadow);
+  flex-wrap: wrap;
+}
+
+.tool-btn {
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  padding: 5px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.tool-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.tool-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+  box-shadow: 0 0 0 1px var(--accent-glow) inset;
+}
+
+.tool-btn.danger { border-color: rgba(185, 141, 141, 0.4); color: var(--danger); }
+.tool-btn.danger:hover { background: var(--danger-glow); }
+
+#eraser-size-label { color: var(--text-dim); min-width: 42px; text-align: center; }
+
+.sep {
+  width: 1px;
+  height: 18px;
+  background: var(--glass-border);
+}
+
+.spacer { flex: 1; }
+
+#save-status { color: var(--text-dim); }
+
+#hint {
+  position: fixed;
+  bottom: 16px;
+  left: 296px;
+  right: 16px;
+  z-index: 10;
+  padding: 8px 14px;
+  color: var(--text-dim);
+  font-size: 11px;
+  line-height: 1.5;
+  background: var(--glass);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  box-shadow: var(--panel-shadow);
+}

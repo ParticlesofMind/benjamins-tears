@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cxxpw4u4hjmqg" path="res://assets/models/creatures/beast_wolf/beast_wolf.glb" id="1_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wolf"]
+size = Vector3(0.805, 1.1, 1.245)
+
+[node name="BeastWolf" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_glb")]
+transform = Transform3D(0.656, 0, 0, 0, 0.656, 0, 0, 0, 0.656, 0, 0.551, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+shape = SubResource("BoxShape3D_wolf")

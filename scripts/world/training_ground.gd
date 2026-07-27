@@ -1,8 +1,12 @@
 extends Node3D
 
+enum Lesson { WALK, RUN, JUMP, COMPLETE }
+
 const WORLD_SCENE := "res://scenes/World.tscn"
 
-enum Lesson { WALK, RUN, JUMP, COMPLETE }
+var _lesson := Lesson.WALK
+var _run_marker_index := 0
+var _jump_started := false
 
 @onready var _player: CharacterBody3D = $Player
 @onready var _prompt: Label = $TrainingHUD/Panel/Margin/Stack/Prompt
@@ -17,10 +21,6 @@ enum Lesson { WALK, RUN, JUMP, COMPLETE }
 	$Markers/RunMarker4,
 ]
 
-var _lesson := Lesson.WALK
-var _run_marker_index := 0
-var _jump_started := false
-
 
 func _ready() -> void:
 	_set_lesson(Lesson.WALK)
@@ -34,7 +34,10 @@ func _physics_process(_delta: float) -> void:
 
 		Lesson.RUN:
 			var target := _run_markers[_run_marker_index]
-			if Input.is_action_pressed("run") and _flat_distance(_player.global_position, target.global_position) < 1.6:
+			if (
+				Input.is_action_pressed("run")
+				and _flat_distance(_player.global_position, target.global_position) < 1.6
+			):
 				_run_marker_index += 1
 				if _run_marker_index >= _run_markers.size():
 					_set_lesson(Lesson.JUMP)
@@ -45,7 +48,11 @@ func _physics_process(_delta: float) -> void:
 		Lesson.JUMP:
 			if Input.is_action_just_pressed("jump"):
 				_jump_started = true
-			if _jump_started and _player.is_on_floor() and _flat_distance(_player.global_position, _jump_marker.global_position) < 1.7:
+			if (
+				_jump_started
+				and _player.is_on_floor()
+				and _flat_distance(_player.global_position, _jump_marker.global_position) < 1.7
+			):
 				_set_lesson(Lesson.COMPLETE)
 
 		Lesson.COMPLETE:

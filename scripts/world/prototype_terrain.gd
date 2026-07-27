@@ -21,7 +21,9 @@ func _build_terrain() -> void:
 	for z_i in rows + 1:
 		for x_i in columns + 1:
 			var x := lerpf(-width * 0.5, width * 0.5, float(x_i) / float(columns))
-			var z := lerpf(center_z + length * 0.5, center_z - length * 0.5, float(z_i) / float(rows))
+			var z := lerpf(
+				center_z + length * 0.5, center_z - length * 0.5, float(z_i) / float(rows)
+			)
 			var h := _height_at(x, z)
 			verts[_index(x_i, z_i)] = Vector3(x, h, z)
 

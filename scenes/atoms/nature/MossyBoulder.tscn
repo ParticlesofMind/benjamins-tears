@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://cg5r41jtgawfb" path="res://assets/models/vegetation/mossy_boulder/mossy_boulder.glb" id="1_glb"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_boulder"]
+size = Vector3(2.49, 1.6, 2.62)
+
+[node name="MossyBoulder" type="StaticBody3D"]
+
+[node name="Mesh" parent="." instance=ExtResource("1_glb")]
+transform = Transform3D(1.38, 0, 0, 0, 1.38, 0, 0, 0, 1.38, 0, 0.801, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("BoxShape3D_boulder")

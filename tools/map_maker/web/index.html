@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Benjamin's Tears — Map Maker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="map-canvas"></canvas>
+
+    <aside id="palette">
+      <div class="palette-header">
+        <h1>Map Maker</h1>
+        <input id="search" type="text" placeholder="Filter elements..." />
+      </div>
+      <div id="palette-scroll"></div>
+    </aside>
+
+    <div id="toolbar">
+      <button id="tool-move" class="tool-btn" title="Move (V)">Move</button>
+      <button id="tool-eraser" class="tool-btn" title="Eraser (X)">Eraser</button>
+      <button id="eraser-size-down" class="tool-btn" title="Smaller eraser">−</button>
+      <span id="eraser-size-label">Size 1</span>
+      <button id="eraser-size-up" class="tool-btn" title="Bigger eraser">+</button>
+      <button id="tool-undo" class="tool-btn" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="tool-clear" class="tool-btn danger" title="Erase everything on the map">Clear Map</button>
+      <span class="sep"></span>
+      <button id="view-topdown" class="tool-btn active">Top-down</button>
+      <button id="view-isometric" class="tool-btn">Isometric</button>
+      <span class="sep"></span>
+      <button id="zoom-out" class="tool-btn">−</button>
+      <span id="zoom-label">24 px/m</span>
+      <button id="zoom-in" class="tool-btn">+</button>
+      <span class="sep"></span>
+      <label><input type="checkbox" id="toggle-grid" checked /> Grid</label>
+      <span class="sep"></span>
+      <span id="active-label">No element selected</span>
+      <span class="spacer"></span>
+      <span id="coord-readout">0.0, 0.0</span>
+      <span class="sep"></span>
+      <span id="save-status">Loading...</span>
+      <button id="save-now" class="tool-btn">Save Now</button>
+    </div>
+
+    <div id="hint">
+      Terrain/Water: click-drag to paint. Roads (pencil tool): click-drag to draw freehand, release to finish, Esc
+      cancels mid-stroke. Buildings/Props/Markers: click to place, [ and ] to rotate, drag to move, right-click to delete.
+      Move (V): drag an element to move it, or drag an empty area to box-select multiple (highlights live as you
+      sweep). Drag any selected element to move the whole group together. Delete/Backspace removes the selection,
+      Esc clears it. Toggling Move off resumes whatever tool you had.
+      Eraser size − / +: bigger eraser clears a wider terrain radius and sweeps up nearby buildings/roads too.
+      Cmd/Ctrl + scroll: zoom on cursor. Middle-drag: pan.
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

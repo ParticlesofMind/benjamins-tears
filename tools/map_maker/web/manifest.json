@@ -1,0 +1,85 @@
+{
+  "categories": [
+    {
+      "name": "Terrain",
+      "brush": "area",
+      "items": [
+        { "id": "grass", "label": "Grass", "color": "#6d7d63" },
+        { "id": "dirt", "label": "Dirt", "color": "#8a7863" },
+        { "id": "stone_path", "label": "Stone Path", "color": "#9a9a96" },
+        { "id": "sand", "label": "Sand", "color": "#c4b89a" },
+        { "id": "drylands", "label": "Drylands", "color": "#b3a281" },
+        { "id": "forest_floor", "label": "Forest Floor", "color": "#4f5c48" },
+        { "id": "wetlands_mud", "label": "Wetlands Mud", "color": "#5c6353" },
+        { "id": "ruins_rubble", "label": "Ruins Rubble", "color": "#7d7d78" },
+        { "id": "ash", "label": "Ash", "color": "#4a4845" },
+        { "id": "frost", "label": "Frost", "color": "#a4b6bd" }
+      ]
+    },
+    {
+      "name": "Water",
+      "brush": "area",
+      "items": [
+        { "id": "pond", "label": "Pond", "color": "#5c7885" },
+        { "id": "lake", "label": "Lake", "color": "#4d6672" },
+        { "id": "river_shallow", "label": "Shallow River", "color": "#6d8a92" }
+      ]
+    },
+    {
+      "name": "Roads",
+      "brush": "path",
+      "items": [
+        { "id": "road_paved", "label": "Paved Road", "color": "#6b6b6b" },
+        { "id": "road_dirt", "label": "Dirt Road", "color": "#8a7a68" },
+        { "id": "sidewalk", "label": "Sidewalk", "color": "#a3a39d" },
+        { "id": "bridge", "label": "Bridge", "color": "#93826c" }
+      ]
+    },
+    {
+      "name": "Buildings",
+      "brush": "point",
+      "items": [
+        { "id": "house_commercial", "label": "House (Commercial)", "color": "#9c8f7f", "asset": "res://assets/models/buildings/house_commercial" },
+        { "id": "house_narrow", "label": "House (Narrow)", "color": "#8f8478", "asset": "res://assets/models/buildings/house_narrow" },
+        { "id": "house_squat", "label": "House (Squat)", "color": "#857b70", "asset": "res://assets/models/buildings/house_squat" },
+        { "id": "church", "label": "Church", "color": "#7d8290", "asset": "res://assets/models/buildings/church" },
+        { "id": "generic_building", "label": "Generic Building (TBD)", "color": "#7a7a78" }
+      ]
+    },
+    {
+      "name": "Props",
+      "brush": "point",
+      "items": [
+        { "id": "street_lamp", "label": "Street Lamp", "color": "#b3a67e", "asset": "res://scenes/atoms/props/StreetLamp.tscn" },
+        { "id": "tree", "label": "Tree", "color": "#6b7863" },
+        { "id": "rock", "label": "Rock", "color": "#82827c" },
+        { "id": "bench", "label": "Bench", "color": "#8a7d6e" },
+        { "id": "market_stall", "label": "Market Stall", "color": "#a8967d" },
+        { "id": "well", "label": "Well", "color": "#767a80" },
+        { "id": "ruins_pillar", "label": "Ruins Pillar", "color": "#7d7d78" },
+        { "id": "campfire", "label": "Campfire", "color": "#b3705a" },
+        { "id": "statue", "label": "Statue", "color": "#8a8a90" },
+        { "id": "fence_post", "label": "Fence Post", "color": "#726358" }
+      ]
+    },
+    {
+      "name": "Markers",
+      "brush": "point",
+      "items": [
+        { "id": "spawn_point", "label": "Spawn Point", "color": "#c2a860" },
+        { "id": "safe_area", "label": "Safe Area", "color": "#6b9481" },
+        { "id": "npc_spot", "label": "NPC Spot", "color": "#6c8ba3" },
+        { "id": "story_beat_marker", "label": "Story Beat Marker", "color": "#96829e" },
+        { "id": "zone_label", "label": "Zone Label (from sketch)", "color": "#bcae94" }
+      ]
+    },
+    {
+      "name": "Reference",
+      "brush": "path",
+      "items": [
+        { "id": "region_outline", "label": "Region Outline (from sketch)", "color": "#7d7d7d" },
+        { "id": "sketch_stroke", "label": "Sketch Stroke (from sketch)", "color": "#a89d88" }
+      ]
+    }
+  ]
+}

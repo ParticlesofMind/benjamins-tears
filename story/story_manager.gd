@@ -33,6 +33,7 @@ func _ready() -> void:
 
 # ── Public API ────────────────────────────────────────────────────────────────
 
+
 func complete_beat(id: StringName) -> void:
 	var beat := find_beat(id)
 	if beat and not beat.completed:
@@ -74,6 +75,7 @@ func is_story_complete() -> bool:
 
 
 # ── Persistence ───────────────────────────────────────────────────────────────
+
 
 func _save_progress() -> void:
 	var cfg := ConfigFile.new()

@@ -8,6 +8,8 @@ class WarningProbe:
 		requested = true
 
 
+const JournalMapScript := preload("res://scripts/ui/journal_map.gd")
+
 const ACT_PATHS := [
 	"res://story/act_01_the_fall.tres",
 	"res://story/act_02_homecoming.tres",
@@ -45,6 +47,22 @@ func test_story_outline_has_runtime_beats() -> void:
 		var act: StoryAct = load(path) as StoryAct
 		total_beats += act.beats.size()
 	assert_gt(total_beats, 0, "Story resources should contain at least one runtime beat.")
+
+
+func test_story_beat_zones_match_journal_map() -> void:
+	var known_zones := {}
+	for zone in JournalMapScript.ZONE_DATA:
+		known_zones[zone[0]] = true
+
+	for path in ACT_PATHS:
+		var act: StoryAct = load(path) as StoryAct
+		for beat in act.beats:
+			if beat.zone.is_empty():
+				continue
+			assert_true(
+				known_zones.has(beat.zone),
+				"StoryBeat '%s' references unknown zone '%s'" % [beat.id, beat.zone]
+			)
 
 
 func test_yumaya_first_meeting_dialogue_loads() -> void:
