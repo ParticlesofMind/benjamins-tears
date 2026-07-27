@@ -1,0 +1,41 @@
+{
+  "body": {
+    "core": [
+      "Human"
+    ],
+    "identity": [
+      "Benjamin_low-poly",
+      "Benjamin_eyebrow012",
+      "Benjamin_short01"
+    ]
+  },
+  "rig_targets": {
+    "base_body": {
+      "label": "Benjamin Base Body",
+      "objects": [
+        "Human",
+        "Benjamin_low-poly",
+        "Benjamin_eyebrow012",
+        "Benjamin_short01"
+      ],
+      "mesh2motion_upload": "assets/models/characters/benjamin/source/rigs/base_body/benjamin_base_body_mesh2motion_upload.glb",
+      "mesh2motion_rigged": "assets/models/characters/benjamin/source/rigs/base_body/benjamin_base_body_mesh2motion_rigged.glb",
+      "runtime": "assets/models/characters/benjamin/runtime/base_body/benjamin_base_body_animated.glb"
+    }
+  },
+  "outfits": {
+    "formal_suit": {
+      "label": "Formal Suit",
+      "objects": [
+        "Benjamin_male_elegantsuit01",
+        "Benjamin_shoes04",
+        "Benjamin_fedora01"
+      ],
+      "body_keep": "head_hands",
+      "mesh2motion_upload": "assets/models/characters/benjamin/source/outfits/formal_suit/benjamin_formal_suit_mesh2motion_upload.glb",
+      "mesh2motion_rigged": "assets/models/characters/benjamin/source/outfits/formal_suit/benjamin_formal_suit_mesh2motion_rigged.glb",
+      "runtime": "assets/models/characters/benjamin/runtime/outfits/formal_suit/benjamin_formal_suit_animated.glb"
+    }
+  },
+  "active_outfit": "formal_suit"
+}
