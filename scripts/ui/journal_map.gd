@@ -62,8 +62,12 @@ const SRC_X_MAX := 4596.0
 const SRC_Y_MIN := -1098.0
 const SRC_Y_MAX := 157.0
 
-# Display area within 1920x1080
-const MAP_RECT := Rect2(120, 90, 1680, 560)
+# Layout, in pixels. The map takes the upper part of the window, the written entries the rest.
+const MARGIN_LEFT := 60.0
+const MARGIN_RIGHT := 130.0  # leaves room for the label of the easternmost zone
+const MAP_TOP := 64.0
+const MAP_HEIGHT_RATIO := 0.52
+const NOTICE_SECONDS := 5.0
 
 ## Maps a zone label to the ZoneIcon shape that best represents it.
 const _ZONE_ICON_KINDS := {
@@ -92,12 +96,25 @@ const _ZONE_ICON_KINDS := {
 var _zone_nodes: Array = []
 var _zone_dots: Dictionary = {}
 var _visible := false
+var _map_rect := Rect2()
+var _notice_tween: Tween
+
+@onready var _background: Control = $Background
+@onready var _map_area: Control = $Background/MapPanel/MapArea
+@onready var _line_layer: Node2D = $Background/MapPanel/Lines
+@onready var _border_top: Control = $Background/BorderTop
+@onready var _border_bottom: Control = $Background/BorderBottom
+@onready var _entry_scroll: ScrollContainer = $Background/EntryScroll
+@onready var _entry_list: VBoxContainer = $Background/EntryScroll/Entries
+@onready var _notice: Label = $Notice
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	visible = false
-	_build_zones()
+	_background.visible = false
+	_notice.visible = false
+	_layout()
+	get_viewport().size_changed.connect(_layout)
 	var story_manager := get_node_or_null("/root/StoryManager")
 	if story_manager and story_manager.has_signal("beat_completed"):
 		story_manager.beat_completed.connect(_on_story_beat_completed)
@@ -133,8 +150,10 @@ func _toggle() -> void:
 
 func _open() -> void:
 	_visible = true
-	visible = true
+	_background.visible = true
+	_notice.visible = false
 	refresh_zone_colors()
+	refresh_entries()
 	get_tree().paused = true
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
@@ -148,7 +167,7 @@ func refresh_zone_colors() -> void:
 
 func _close() -> void:
 	_visible = false
-	visible = false
+	_background.visible = false
 	get_tree().paused = false
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
@@ -157,30 +176,53 @@ func _src_to_screen(tx: float, ty: float) -> Vector2:
 	var nx := (tx - SRC_X_MIN) / (SRC_X_MAX - SRC_X_MIN)
 	var ny := (ty - SRC_Y_MIN) / (SRC_Y_MAX - SRC_Y_MIN)
 	return Vector2(
-		MAP_RECT.position.x + nx * MAP_RECT.size.x, MAP_RECT.position.y + ny * MAP_RECT.size.y
+		_map_rect.position.x + nx * _map_rect.size.x, _map_rect.position.y + ny * _map_rect.size.y
 	)
 
 
+## Fits the map and the entries to the window. Runs again whenever the window is resized.
+func _layout() -> void:
+	var view := get_viewport().get_visible_rect().size
+	_map_rect = Rect2(
+		MARGIN_LEFT, MAP_TOP, view.x - MARGIN_LEFT - MARGIN_RIGHT, view.y * MAP_HEIGHT_RATIO
+	)
+	_map_area.position = _map_rect.position
+	_map_area.size = _map_rect.size
+	_line_layer.position = _map_rect.position
+
+	var entries_top := _map_rect.end.y + 36.0
+	_border_top.position = Vector2(MARGIN_LEFT, MAP_TOP - 14.0)
+	_border_top.size = Vector2(view.x - MARGIN_LEFT * 2.0, 1.0)
+	_border_bottom.position = Vector2(MARGIN_LEFT, entries_top - 12.0)
+	_border_bottom.size = _border_top.size
+	_entry_scroll.position = Vector2(MARGIN_LEFT, entries_top)
+	_entry_scroll.size = Vector2(view.x - MARGIN_LEFT * 2.0, view.y - entries_top - 40.0)
+
+	_build_zones()
+
+
 func _build_zones() -> void:
-	var map_area: Control = $Background/MapPanel/MapArea
-	var line_layer: Node2D = $Background/MapPanel/Lines
+	for old in _line_layer.get_children() + _map_area.get_children():
+		old.queue_free()
+	_zone_nodes.clear()
+	_zone_dots.clear()
 
 	# Draw connection lines first (behind dots)
 	for conn in CONNECTIONS:
 		var a := _src_to_screen(ZONE_DATA[conn[0]][1], ZONE_DATA[conn[0]][2])
 		var b := _src_to_screen(ZONE_DATA[conn[1]][1], ZONE_DATA[conn[1]][2])
 		var line := Line2D.new()
-		line.add_point(a - MAP_RECT.position)
-		line.add_point(b - MAP_RECT.position)
+		line.add_point(a - _map_rect.position)
+		line.add_point(b - _map_rect.position)
 		line.width = 1.0
 		line.default_color = Color(0.55, 0.45, 0.3, 0.35)
-		line_layer.add_child(line)
+		_line_layer.add_child(line)
 
 	# Draw zone nodes
 	for zone in ZONE_DATA:
 		var label: String = zone[0]
 		var screen_pos := _src_to_screen(zone[1], zone[2])
-		var local_pos := screen_pos - MAP_RECT.position
+		var local_pos := screen_pos - _map_rect.position
 
 		var btn := Button.new()
 		btn.flat = true
@@ -188,7 +230,7 @@ func _build_zones() -> void:
 		btn.custom_minimum_size = Vector2(14, 14)
 		btn.position = local_pos - Vector2(7, 7)
 		btn.tooltip_text = label
-		map_area.add_child(btn)
+		_map_area.add_child(btn)
 
 		# Icon — shape reflects the zone's content, colour reflects story beat status
 		var icon := ZoneIcon.new()
@@ -228,8 +270,59 @@ func _zone_color(zone_label: String) -> Color:
 	return Color(0.85, 0.75, 0.55, 0.9)  # untouched — parchment
 
 
-func _on_story_beat_completed(_beat: StoryBeat) -> void:
+func _on_story_beat_completed(beat: StoryBeat) -> void:
 	refresh_zone_colors()
+	refresh_entries()
+	_show_notice(beat)
+
+
+## Writes out every completed story beat, latest in the story first.
+func refresh_entries() -> void:
+	for old in _entry_list.get_children():
+		_entry_list.remove_child(old)
+		old.queue_free()
+
+	var story_manager := get_node_or_null("/root/StoryManager")
+	if not story_manager:
+		return
+	var beats: Array = story_manager.completed_beats()
+	beats.reverse()
+	for beat in beats:
+		_entry_list.add_child(_make_entry(beat))
+
+
+func _make_entry(beat: StoryBeat) -> Control:
+	var entry := VBoxContainer.new()
+	entry.add_theme_constant_override("separation", 0)
+
+	var heading := Label.new()
+	heading.text = beat.title if beat.zone.is_empty() else "%s  ·  %s" % [beat.title, beat.zone]
+	heading.add_theme_font_size_override("font_size", 15)
+	heading.add_theme_color_override("font_color", Color(0.9, 0.78, 0.52, 1.0))
+	entry.add_child(heading)
+
+	var body := Label.new()
+	body.text = beat.description
+	body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_theme_font_size_override("font_size", 13)
+	body.add_theme_color_override("font_color", Color(0.8, 0.74, 0.62, 0.95))
+	entry.add_child(body)
+	return entry
+
+
+## Tells the player that something was just written down, and how to read it.
+func _show_notice(beat: StoryBeat) -> void:
+	if _visible:
+		return
+	_notice.text = "Journal: %s   [M]" % beat.title
+	_notice.modulate.a = 1.0
+	_notice.visible = true
+	if _notice_tween:
+		_notice_tween.kill()
+	_notice_tween = create_tween()
+	_notice_tween.tween_interval(NOTICE_SECONDS)
+	_notice_tween.tween_property(_notice, "modulate:a", 0.0, 0.6)
+	_notice_tween.tween_callback(_notice.hide)
 
 
 func _zone_icon_kind(zone_label: String) -> String:

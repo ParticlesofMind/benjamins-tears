@@ -65,6 +65,16 @@ func beats_for_zone(zone_label: String) -> Array[StoryBeat]:
 	return result
 
 
+## Returns every completed beat, in story order.
+func completed_beats() -> Array[StoryBeat]:
+	var result: Array[StoryBeat] = []
+	for act in acts:
+		for beat in act.beats:
+			if beat.completed:
+				result.append(beat)
+	return result
+
+
 ## Returns true if every beat in every act is completed.
 func is_story_complete() -> bool:
 	for act in acts:
